@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 30%, #f0e6d3 60%, #e8ddd0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративный фоновый узор */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(180, 160, 140, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(200, 180, 150, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(160, 140, 120, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 252, 248, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: #fffdf9;
+            border-radius: 2.5rem;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.08),
+                0 5px 20px rgba(0,0,0,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            padding: 2.8rem 2.5rem;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(180, 160, 140, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        /* Заголовки */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4a3728;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #6b5744;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-style: italic;
+            letter-spacing: 0.3px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* Секция знакомства */
+        .intro-text {
+            background: rgba(240, 232, 220, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #3a322b;
+            text-align: center;
+            border: 1px dashed #c8b8a5;
+            position: relative;
+        }
+
+        .intro-text b {
+            color: #5c3e2a;
+            font-weight: 700;
+        }
+        .intro-text i {
+            color: #7a5c43;
+        }
+
+        /* Фото */
+        .photo-section {
+            text-align: center;
+            margin: 2.2rem 0 2rem;
+        }
+
+        .photo-section p {
+            color: #5c4a38;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .photo-frame {
+            display: inline-block;
+            background: white;
+            padding: 0.8rem;
+            border-radius: 1.5rem;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.1),
+                0 3px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #fefcf8;
+            border: 1px solid #e5d9cc;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 18px 35px rgba(0,0,0,0.13),
+                0 5px 12px rgba(0,0,0,0.07);
+        }
+
+        .photo-frame img {
+            display: block;
+            border-radius: 1rem;
+            max-width: 100%;
+            height: auto;
+            width: 300px;
+        }
+
+        /* Разделитель */
+        .divider {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #c8b8a5, #b8a590, #c8b8a5, transparent);
+            margin: 2rem 0;
+            border-radius: 50%;
+        }
+
+        /* Ссылки и действия */
+        .action-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+            background: white;
+            color: #4a3728;
+            border: 1.5px solid #c8b8a5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: #fefdfb;
+        }
+
+        .btn:hover {
+            background: #f5efe6;
+            border-color: #a08870;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            color: #2e2218;
+        }
+
+        .btn-email {
+            background: #f7f1e9;
+            border-color: #b8a088;
+            color: #4a3222;
+        }
+
+        .btn-email:hover {
+            background: #efe2d2;
+        }
+
+        /* Секция проектов */
+        .projects-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: center;
+            margin: 2rem 0 1.8rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 1.3rem;
+            padding: 1.5rem 1.8rem;
+            flex: 1 1 220px;
+            text-align: center;
+            border: 1px solid #e0d4c5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: all 0.25s ease;
+            background: #fefcf9;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: #b8a088;
+        }
+
+        .project-card a {
+            text-decoration: none;
+            color: #5c3e2a;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.2px;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .project-card a:hover {
+            color: #2e1f12;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Гифка */
+        .gif-section {
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .gif-section img {
+            border-radius: 1.2rem;
+            max-width: 200px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+        }
+
+        /* Погодный виджет */
+        .weather-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #8b7b6a;
+        }
+
+        .weather-link a {
+            color: #6b4f3a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b8a088;
+            transition: color 0.2s;
+        }
+
+        .weather-link a:hover {
+            color: #2e1f12;
+            border-bottom-color: #5c3e2a;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem 1.5rem;
+                border-radius: 2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            .intro-text {
+                padding: 1.2rem 1.2rem;
+                font-size: 1rem;
+            }
+            .photo-frame img {
+                width: 240px;
+            }
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <h1>✨ Бонжорно, друзья!</h1>
+        <h2>Надеемся, Вам понравится наш сайт!</h2>
+
+        <div class="intro-text">
+            Позвольте представиться: нас зовут <b><i>Александр, Ваня К и Ваня А!</i></b>. 
+            Мы учимся на направлении <b>"Лингвистика"</b> в <b>ЛЭТИ</b> 
+            и нам это <b>очень нравится!</b>
+        </div>
+
+        <div class="photo-section">
+            <p>📸 Для тех, кто не знает, как мы выглядим — вот наша фотография):</p>
+            <div class="photo-frame">
+                <img src="AAAABZ8bJaLBE0-vVwew-7559-nimYr_ybEICCk0DFX8hSW6l5xT-NpvYhHr5IehhXNKhutglsV7AvA1o6ouUN7XLBDd5bNPqSeBzZUu.jpg" 
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div style="text-align: center; margin: 1.5rem 0;">
+            <p style="color: #4a3a2c; margin-bottom: 1rem; font-size: 1.05rem;">
+                Можете попробовать поискать информацию о нас в интернете:
+            </p>
+            <div class="action-links">
+                <a href="https://yandex.com" class="btn" target="_blank" rel="noopener">
+                    🔍 Искать на Яндексе
+                </a>
+                <a href="mailto:sashaluniushkin@gmail.com" class="btn btn-email">
+                    ✉️ Написать нам письмо
+                </a>
+            </div>
+            <p style="color: #6b5a48; font-size: 0.9rem; margin-top: 0.5rem;">
+                Расскажите, что у Вас вышло!
+            </p>
+        </div>
+
+        <hr class="divider">
+
+        <p style="text-align: center; color: #4a3728; font-weight: 500; font-size: 1.1rem; margin: 1.8rem 0 1rem;">
+            📚 Более того, у нас есть свои проекты! Не забудьте их посмотреть:
+        </p>
+
+        <div class="projects-section">
+            <div class="project-card">
+                <span class="project-icon">🌐</span>
+                <a href="Лингвистика.html">Обзор интернет-ресурсов<br>по направлению «Лингвистика»</a>
+            </div>
+            <div class="project-card">
+                <span class="project-icon">🗺️</span>
+                <a href="Путеводитель-по-Берлину.html">Путеводитель<br>по Берлину</a>
+            </div>
+        </div>
+
+        <div class="gif-section">
+            <img src="RYAN.gif">
+        </div>
+
+        <!-- Погодный виджет -->
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <p style="color: #5c4a38; font-weight: 500; font-size: 1rem; margin-bottom: 0.8rem;">🌤️ Погода в Санкт-Петербурге</p>
+            <div style="display: flex; justify-content: center;">
+                <a class="weatherwidget-io" href="https://forecast7.com/ru/59d9330d34/saint-petersburg/" 
+                   data-label_1="САНКТ-ПЕТЕРБУРГ" 
+                   data-label_2="ПОГОДА" 
+                   data-theme="pure" 
+                   style="display: block; max-width: 400px; width: 100%; margin: 0 auto; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                   Санкт-Петербург
+                </a>
+            </div>
+            <p style="color: #8b7b6a; font-size: 0.8rem; margin-top: 0.5rem;">
+                Данные предоставлены <a href="https://meteolabs.org/informer/" target="_blank" rel="noopener" style="color: #6b4f3a;">meteolabs.org</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Скрипт виджета погоды -->
+    <script>
+        !function(d,s,id){
+            var js,fjs=d.getElementsByTagName(s)[0];
+            if(!d.getElementById(id)){
+                js=d.createElement(s);
+                js.id=id;
+                js.src='https://weatherwidget.io/js/widget.min.js';
+                fjs.parentNode.insertBefore(js,fjs);
+            }
+        }(document,'script','weatherwidget-io-js');
+    </script>
+
+</body>
+</html>
